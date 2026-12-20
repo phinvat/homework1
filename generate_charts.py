@@ -6,9 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 
-os.makedirs("data/raw", exist_ok=True)
-os.makedirs("data/processed", exist_ok=True)
-os.makedirs("images", exist_ok=True)
+# Output files are saved in the project root directory for easy upload
 
 rng = np.random.default_rng(42)
 n_rows = 5000
@@ -63,7 +61,7 @@ df_raw.loc[messy_idx_cat[:15], "Category"] = df_raw.loc[messy_idx_cat[:15], "Cat
 df_raw.loc[messy_idx_cat[15:], "Category"] = " " + df_raw.loc[messy_idx_cat[15:], "Category"] + " "
 df_raw = pd.concat([df_raw, df_raw.iloc[:25]], ignore_index=True)
 
-df_raw.to_csv("data/raw/ecommerce_sales_raw.csv", index=False)
+df_raw.to_csv("ecommerce_sales_raw.csv", index=False)
 
 # Clean data (matching README code)
 df = df_raw.copy()
@@ -77,7 +75,7 @@ df["Customer_Age"] = df["Customer_Age"].fillna(df["Customer_Age"].median())
 df["Revenue"] = (df["Unit_Price"] * df["Quantity"]).round(2)
 df["Month"] = df["Order_Date"].dt.month
 df["Month_Name"] = df["Order_Date"].dt.strftime("%b")
-df.to_csv("data/processed/ecommerce_sales_clean.csv", index=False)
+df.to_csv("ecommerce_sales_clean.csv", index=False)
 
 # Print verified metrics
 total_orders = len(df)
@@ -139,7 +137,7 @@ for bar in bars:
             f"${w:,.0f}", va="center", ha="left", fontsize=9, fontweight="bold", color="#1E293B")
 ax.set_xlim(0, cat_rev.max() * 1.16)
 plt.tight_layout()
-plt.savefig("images/revenue_by_category.png", dpi=160)
+plt.savefig("revenue_by_category.png", dpi=160)
 plt.close(fig)
 
 # Chart 2: Monthly Revenue Trend
@@ -157,7 +155,7 @@ ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 ax.legend(frameon=True, facecolor="#FFFFFF", edgecolor="#E2E8F0")
 plt.tight_layout()
-plt.savefig("images/monthly_revenue_trend.png", dpi=160)
+plt.savefig("monthly_revenue_trend.png", dpi=160)
 plt.close(fig)
 
 # Chart 3: Payment Method Share & Regional Revenue (2 subplots)
@@ -194,6 +192,6 @@ for bar in rbars:
 ax2.set_xlim(0, reg_pct.max() * 1.2)
 
 plt.tight_layout()
-plt.savefig("images/payment_and_region_breakdown.png", dpi=160)
+plt.savefig("payment_and_region_breakdown.png", dpi=160)
 plt.close(fig)
 print("Charts generated successfully.")

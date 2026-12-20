@@ -16,10 +16,10 @@ An exploratory data analysis (EDA) project examining **5,000 online retail order
 
 | Resource | Link |
 | --- | --- |
-| Cleaned Dataset | [ecommerce_sales_clean.csv](data/processed/ecommerce_sales_clean.csv) |
+| Cleaned Dataset | [ecommerce_sales_clean.csv](ecommerce_sales_clean.csv) |
 | Chart Generator Script | [generate_charts.py](generate_charts.py) |
-| Revenue by Category Chart | [revenue_by_category.png](images/revenue_by_category.png) |
-| Monthly Revenue Trend Chart | [monthly_revenue_trend.png](images/monthly_revenue_trend.png) |
+| Revenue by Category Chart | [revenue_by_category.png](revenue_by_category.png) |
+| Monthly Revenue Trend Chart | [monthly_revenue_trend.png](monthly_revenue_trend.png) |
 
 ---
 
@@ -61,8 +61,8 @@ An online retail store selling across five major product categories in Cambodia 
 ### Data Summary
 | Item | Detail |
 | --- | --- |
-| Raw Dataset | `data/raw/ecommerce_sales_raw.csv` (5,025 rows before cleaning) |
-| Cleaned Dataset | `data/processed/ecommerce_sales_clean.csv` (**5,000** valid orders) |
+| Raw Dataset | `ecommerce_sales_raw.csv` (5,025 rows before cleaning) |
+| Cleaned Dataset | `ecommerce_sales_clean.csv` (**5,000** valid orders) |
 | Total Units Sold | **7,903** units |
 | Total Revenue | **$947,819.66** (Average Order Value: **$189.56**) |
 | Time Period | January 2025 – December 2025 |
@@ -101,15 +101,15 @@ An online retail store selling across five major product categories in Cambodia 
 | Peak Sales Month | **November** — **$114,674.40** (**45.2%** above monthly avg of **$78,984.97**) |
 
 ### 1. Total Revenue by Product Category
-![Total Revenue by Product Category](images/revenue_by_category.png)
+![Total Revenue by Product Category](revenue_by_category.png)
 - **Insight:** **Electronics** leads all categories by a wide margin ($529,422), followed by **Home & Living** ($162,116) and **Fashion** ($133,369).
 
 ### 2. Monthly Sales Revenue Trend
-![Monthly Sales Revenue Trend](images/monthly_revenue_trend.png)
+![Monthly Sales Revenue Trend](monthly_revenue_trend.png)
 - **Insight:** Sales remain steady from January to June, rise above average in July, and surge sharply in **November ($114,674)** and **December**, highlighting strong Q4 year-end demand.
 
 ### 3. Payment Method & Regional Breakdown
-![Payment Method and Regional Breakdown](images/payment_and_region_breakdown.png)
+![Payment Method and Regional Breakdown](payment_and_region_breakdown.png)
 - **Insight:** Digital payments (**ABA Pay** at **41.6%**) surpass **Cash On Delivery** (**31.9%**), while **Phnom Penh** (**48.8%**) and **Siem Reap** (**18.6%**) generate over two-thirds of total revenue.
 
 ### Recommendations
@@ -152,15 +152,11 @@ python generate_charts.py
 ### Project Structure
 ```text
 homework1/
-├── data/
-│   ├── raw/
-│   │   └── ecommerce_sales_raw.csv
-│   └── processed/
-│       └── ecommerce_sales_clean.csv
-├── images/
-│   ├── revenue_by_category.png
-│   ├── monthly_revenue_trend.png
-│   └── payment_and_region_breakdown.png
+├── ecommerce_sales_raw.csv
+├── ecommerce_sales_clean.csv
+├── revenue_by_category.png
+├── monthly_revenue_trend.png
+├── payment_and_region_breakdown.png
 ├── generate_charts.py
 ├── requirements.txt
 ├── LICENSE
