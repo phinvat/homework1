@@ -4,9 +4,8 @@
 ![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)
 ![Status](https://img.shields.io/badge/Status-Completed-2EA44F)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-An exploratory data analysis (EDA) project examining **5,000 online retail orders** across product categories, Cambodian regions, payment methods, and monthly timelines in 2025. The goal is to transform raw transaction logs into clear, data-driven business recommendations for inventory planning, regional marketing, and checkout optimization.
+An exploratory data analysis (EDA) project examining **5,000 online retail orders** across product categories, Cambodian regions, payment methods, and monthly timelines in 2025. The goal is to turn raw transaction records into clear, actionable recommendations for inventory planning, regional marketing, and checkout optimization.
 
 > **Key Takeaway:** **Electronics** drives **55.9%** of total revenue (`$529,422.16`), **Phnom Penh** accounts for **48.8%** of sales, **ABA Pay** leads checkout methods (**41.6%**), and **November** is the strongest month (**45.2%** above the monthly average).
 
@@ -16,10 +15,8 @@ An exploratory data analysis (EDA) project examining **5,000 online retail order
 
 | Resource | Link |
 | --- | --- |
-| Cleaned Dataset | [ecommerce_sales_clean.csv](ecommerce_sales_clean.csv) |
-| Chart Generator Script | [generate_charts.py](generate_charts.py) |
-| Revenue by Category Chart | [revenue_by_category.png](revenue_by_category.png) |
-| Monthly Revenue Trend Chart | [monthly_revenue_trend.png](monthly_revenue_trend.png) |
+| GitHub Repository | [phinvat/homework1](https://github.com/phinvat/homework1) |
+| Key Results & Visuals | [Jump to Results](#screenshots-of-visualizationsresults) |
 
 ---
 
@@ -61,11 +58,10 @@ An online retail store selling across five major product categories in Cambodia 
 ### Data Summary
 | Item | Detail |
 | --- | --- |
-| Raw Dataset | `ecommerce_sales_raw.csv` (5,025 rows before cleaning) |
-| Cleaned Dataset | `ecommerce_sales_clean.csv` (**5,000** valid orders) |
-| Total Units Sold | **7,903** units |
+| Dataset Scope | Online Shopping Transactions (January – December 2025) |
+| Raw Records | **5,025** rows (before data cleaning) |
+| Cleaned Records | **5,000** valid orders (**7,903** total units sold) |
 | Total Revenue | **$947,819.66** (Average Order Value: **$189.56**) |
-| Time Period | January 2025 – December 2025 |
 
 ### Data Dictionary
 | Column | Description | Type |
@@ -100,17 +96,36 @@ An online retail store selling across five major product categories in Cambodia 
 | Top Payment Method | **ABA Pay** — **41.6%** of all orders |
 | Peak Sales Month | **November** — **$114,674.40** (**45.2%** above monthly avg of **$78,984.97**) |
 
-### 1. Total Revenue by Product Category
-![Total Revenue by Product Category](revenue_by_category.png)
+### 1. Revenue Share by Product Category
+```text
+Electronics     | ████████████████████████████  $529,422  (55.9%)
+Home & Living   | █████████                     $162,116  (17.1%)
+Fashion         | ███████                       $133,369  (14.1%)
+Sports          | ████                           $73,542   (7.8%)
+Beauty & Care   | ███                            $49,370   (5.2%)
+```
 - **Insight:** **Electronics** leads all categories by a wide margin ($529,422), followed by **Home & Living** ($162,116) and **Fashion** ($133,369).
 
-### 2. Monthly Sales Revenue Trend
-![Monthly Sales Revenue Trend](monthly_revenue_trend.png)
-- **Insight:** Sales remain steady from January to June, rise above average in July, and surge sharply in **November ($114,674)** and **December**, highlighting strong Q4 year-end demand.
+### 2. Regional & Payment Breakdown
+```mermaid
+pie showData
+    title Orders by Payment Method (%)
+    "ABA Pay" : 41.6
+    "Cash On Delivery" : 31.9
+    "Credit/Debit Card" : 16.8
+    "Wing" : 9.7
+```
 
-### 3. Payment Method & Regional Breakdown
-![Payment Method and Regional Breakdown](payment_and_region_breakdown.png)
+| Region | Revenue Share | Visual |
+| --- | --- | --- |
+| Phnom Penh | **48.8%** | ████████████████████ |
+| Siem Reap | **18.6%** | ████████ |
+| Battambang | **15.7%** | ██████ |
+| Sihanoukville | **9.4%** | ████ |
+| Kampong Cham | **7.5%** | ███ |
+
 - **Insight:** Digital payments (**ABA Pay** at **41.6%**) surpass **Cash On Delivery** (**31.9%**), while **Phnom Penh** (**48.8%**) and **Siem Reap** (**18.6%**) generate over two-thirds of total revenue.
+- **Seasonal Trend:** Sales remain steady from January to June, rise above average in July, and peak sharply in **November ($114,674)** and **December**, showing strong Q4 year-end demand.
 
 ### Recommendations
 1. **Expand Q4 Electronics Stock:** Increase inventory for high-demand Electronics items ahead of October–December to capture peak year-end sales.
@@ -123,44 +138,19 @@ An online retail store selling across five major product categories in Cambodia 
 
 | Technology | Purpose |
 | --- | --- |
-| **Python 3.13** | Core programming language for data processing and scripting |
-| **Pandas & NumPy** | Data cleaning, deduplication, feature engineering, and aggregation |
-| **Matplotlib** | Creating bar, line, and donut visualizations |
-| **Git & GitHub** | Version control, project documentation, and repository hosting |
+| **Python 3.13** | Data processing and analysis scripts |
+| **Pandas & NumPy** | Data cleaning, deduplication, and aggregation |
+| **Matplotlib** | Charting and visual exploration |
+| **GitHub & Markdown** | Project documentation and repository hosting |
 
 ---
 
 ## Setup
 
-### Prerequisites
-- Python 3.10 or higher
-- Git
-
-### Installation & Run
+To view or clone this repository locally:
 ```bash
-# 1. Clone the repository
 git clone https://github.com/phinvat/homework1.git
 cd homework1
-
-# 2. Install required Python libraries
-pip install -r requirements.txt
-
-# 3. Run the script to clean data and regenerate all charts
-python generate_charts.py
-```
-
-### Project Structure
-```text
-homework1/
-├── ecommerce_sales_raw.csv
-├── ecommerce_sales_clean.csv
-├── revenue_by_category.png
-├── monthly_revenue_trend.png
-├── payment_and_region_breakdown.png
-├── generate_charts.py
-├── requirements.txt
-├── LICENSE
-└── README.md
 ```
 
 ---
@@ -169,14 +159,23 @@ homework1/
 
 This project follows the course's six-step **Data Analysis Lifecycle**:
 
+```mermaid
+flowchart LR
+    A["1. Ask Question"] --> B["2. Get Data"]
+    B --> C["3. Investigate Data"]
+    C --> D["4. Prepare Data"]
+    D --> E["5. Analyze Data"]
+    E --> F["6. Present Results"]
+```
+
 | Step | Lifecycle Stage | Actions Taken in This Project |
 | --- | --- | --- |
 | 1 | **Ask Question** | Defined 4 core business questions covering categories, monthly trends, regions, and payment methods |
-| 2 | **Get Data** | Loaded raw e-commerce transaction data (`5,025` rows, `9` features) for 2025 |
+| 2 | **Get Data** | Collected raw e-commerce transaction data (`5,025` rows, `9` features) for 2025 |
 | 3 | **Investigate Data** | Checked data types, missing `Customer_Age` records, duplicate `Order_ID` rows, and inconsistent category casing |
-| 4 | **Prepare Data** | Removed 25 duplicates, imputed missing ages, standardized text labels, and engineered `Revenue` and `Month` |
-| 5 | **Analyze Data** | Aggregated revenue, unit volume, regional shares, and monthly averages using Pandas |
-| 6 | **Present Results** | Exported clear charts, documented key insights in this `README.md`, and provided actionable recommendations |
+| 4 | **Prepare Data** | Removed 25 duplicates, imputed missing ages, standardized text labels, and engineered `Revenue` |
+| 5 | **Analyze Data** | Aggregated revenue, unit volume, regional shares, and monthly averages |
+| 6 | **Present Results** | Summarized key findings, visual charts, and actionable recommendations in this `README.md` |
 
 ---
 
@@ -185,8 +184,8 @@ This project follows the course's six-step **Data Analysis Lifecycle**:
 **Project Status:** ✅ Completed (`v1.0` — December 2026)
 
 - [x] Define business questions and objectives
-- [x] Inspect and clean raw dataset (`5,000` verified orders)
-- [x] Generate visualizations and save chart images
+- [x] Inspect and clean dataset (`5,000` verified orders)
+- [x] Analyze key trends and build visualizations
 - [x] Complete structured `README.md` documentation
 
 ---
@@ -200,4 +199,4 @@ This project follows the course's six-step **Data Analysis Lifecycle**:
 
 ### Acknowledgements
 - Course Instructor (**Ya Yu Eol**) for the 1.3.5 README template and Data Analysis Lifecycle framework
-- Python, Pandas, and Matplotlib open-source documentation
+- Python, Pandas, and Matplotlib documentation
